@@ -20,25 +20,19 @@ create table if not exists Paciente (
     primary key(cpf_Pct)
 ) engine="InnoDB";
 
-create table if not exists Agendamento (
+create table if not exists Consulta (
     cod_Agend int auto_increment,
     crm_Med char(6),
     cpf_Pct char(14),
     data_Agend date not null,
     hora_Agend time not null,
     status_Agend varchar(15) not null,
+    desc_Atend varchar(500),
     primary key(cod_Agend),
     constraint fk_agend_medico foreign key (crm_Med) references Medico(crm_Med),
     constraint fk_agend_paciente foreign key (cpf_Pct) references Paciente(cpf_Pct)
 ) engine="InnoDB";
 
-create table if not exists Atendimento (
-    id_Atend int auto_increment,
-    cod_Agend int,
-    desc_Atend varchar(500),
-    primary key(id_Atend),
-    constraint fk_atend_agendamento foreign key (cod_Agend) references Agendamento(cod_Agend)
-) engine="InnoDB";
-
 select * from Medico;
 select * from Paciente;
+select * from atendimento;
