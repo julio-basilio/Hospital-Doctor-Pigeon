@@ -21,7 +21,7 @@ create table if not exists Paciente (
 ) engine="InnoDB";
 
 create table if not exists Consulta (
-    cod_Agend int auto_increment,
+    cod_Consulta int auto_increment,
     crm_Med char(6),
     cpf_Pct char(14),
     data_Agend date not null,
@@ -35,4 +35,5 @@ create table if not exists Consulta (
 
 select * from Medico;
 select * from Paciente;
-select * from atendimento;
+select * from Consulta;
+
