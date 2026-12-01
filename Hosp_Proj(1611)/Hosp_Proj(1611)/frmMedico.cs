@@ -1,4 +1,4 @@
-﻿using DSS_TORRE_161126;
+using DSS_TORRE_161126;
 using MySql.Data.MySqlClient;
 using System;
 using System.Collections.Generic;
@@ -90,7 +90,7 @@ namespace Hosp_Proj_1611_
                 // Verifica se a inserção foi bem-sucedida para exibir uma mensagem de sucesso e limpar os campos do formulário
                 if (resultado > 0)
                 {
-                    MessageBox.Show("Produto cadastrado com sucesso!", "Sucesso", MessageBoxButtons.OK, MessageBoxIcon.Information);  
+                    MessageBox.Show("Médico cadastrado com sucesso!", "Sucesso", MessageBoxButtons.OK, MessageBoxIcon.Information);  
                     LimparCampos();
                 }
             }
@@ -223,6 +223,11 @@ namespace Hosp_Proj_1611_
             {
                 MessageBox.Show("Erro ao alterar: " + ex.Message);
             }
+        }
+
+        private void frmMedico_Load(object sender, EventArgs e)
+        {
+
         }
     }
     }
