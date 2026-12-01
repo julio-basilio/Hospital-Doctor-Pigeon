@@ -165,6 +165,7 @@
             this.btnExcluirMed.TabIndex = 13;
             this.btnExcluirMed.Text = "Excluir";
             this.btnExcluirMed.UseVisualStyleBackColor = true;
+            this.btnExcluirMed.Click += new System.EventHandler(this.btnExcluirMed_Click);
             // 
             // btnPesqGeralMed
             // 
@@ -174,6 +175,7 @@
             this.btnPesqGeralMed.TabIndex = 15;
             this.btnPesqGeralMed.Text = "Pesq. Geral";
             this.btnPesqGeralMed.UseVisualStyleBackColor = true;
+            this.btnPesqGeralMed.Click += new System.EventHandler(this.btnPesqGeralMed_Click);
             // 
             // btnAlterarMed
             // 
@@ -183,6 +185,7 @@
             this.btnAlterarMed.TabIndex = 14;
             this.btnAlterarMed.Text = "Alterar";
             this.btnAlterarMed.UseVisualStyleBackColor = true;
+            this.btnAlterarMed.Click += new System.EventHandler(this.btnAlterarMed_Click);
             // 
             // lblMedicoForm
             // 
