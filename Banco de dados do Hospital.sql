@@ -39,3 +39,6 @@ create table if not exists Atendimento (
     primary key(id_Atend),
     constraint fk_atend_agendamento foreign key (cod_Agend) references Agendamento(cod_Agend)
 ) engine="InnoDB";
+
+select * from Medico;
+select * from Paciente;
