@@ -135,7 +135,7 @@
             // 
             this.dtpHoraAtend.Format = System.Windows.Forms.DateTimePickerFormat.Time;
             this.dtpHoraAtend.Location = new System.Drawing.Point(428, 293);
-            this.dtpHoraAtend.Name = "dtpHoraAtend";
+            this.dtpHoraAtend.Name = "dtpHoraAgend";
             this.dtpHoraAtend.Size = new System.Drawing.Size(86, 20);
             this.dtpHoraAtend.TabIndex = 33;
             // 
@@ -143,7 +143,7 @@
             // 
             this.lblHoraAtend.AutoSize = true;
             this.lblHoraAtend.Location = new System.Drawing.Point(378, 293);
-            this.lblHoraAtend.Name = "lblHoraAtend";
+            this.lblHoraAtend.Name = "lblHoraAgend";
             this.lblHoraAtend.Size = new System.Drawing.Size(44, 13);
             this.lblHoraAtend.TabIndex = 32;
             this.lblHoraAtend.Text = "Horário:";
