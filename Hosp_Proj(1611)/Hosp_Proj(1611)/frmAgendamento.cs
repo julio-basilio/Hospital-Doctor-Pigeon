@@ -32,6 +32,7 @@ namespace Hosp_Proj_1611_
             lblResultNomePac.Text = "...";
             lblResultCPFpaciente.Text = "...";
             lblResultNascPaciente.Text = "...";
+            txtDescAgend.Text = "";
 
             picFotoPaciente.Image = null;
 
