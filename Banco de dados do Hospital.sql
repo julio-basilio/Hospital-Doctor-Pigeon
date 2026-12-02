@@ -27,8 +27,8 @@ create table if not exists Consulta (
     data_Agend date not null,
     hora_Agend time not null,
     status_Agend varchar(15) not null,
-    desc_Atend varchar(500),
-    primary key(cod_Agend),
+    desc_Atend text,
+    primary key(cod_Consulta),
     constraint fk_agend_medico foreign key (crm_Med) references Medico(crm_Med),
     constraint fk_agend_paciente foreign key (cpf_Pct) references Paciente(cpf_Pct)
 ) engine="InnoDB";
@@ -36,4 +36,12 @@ create table if not exists Consulta (
 select * from Medico;
 select * from Paciente;
 select * from Consulta;
+
+/*Médico*/
+INSERT INTO Medico (crm_Med, nome_Med, espec_Med, fone_Med , email_Med, data_Med ) 
+VALUES (493327, "Augusto Ferraz", "Psiquiatria", '(14) 99354-5365', 'AgFerraz@gmail.com',1991-03-10);
+
+/*Paciente*/
+INSERT INTO Paciente (cpf_Pct, nome_Pct, date_Pct,  genero_Pct) 
+VALUES ("278.156.927-53", "Nycollas Da Silva" , 2005-02-04, "Masculino");
 
