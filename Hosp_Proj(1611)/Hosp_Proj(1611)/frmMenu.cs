@@ -51,5 +51,10 @@ namespace Hosp_Proj_1611_
             frmListagens frmListagens = new frmListagens();
             frmListagens.Show();
         }
+
+        private void frmMenu_Load(object sender, EventArgs e)
+        {
+
+        }
     }
 }

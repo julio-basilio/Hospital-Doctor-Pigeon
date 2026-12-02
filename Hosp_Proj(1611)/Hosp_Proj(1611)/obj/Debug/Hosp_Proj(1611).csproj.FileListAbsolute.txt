@@ -129,3 +129,5 @@ C:\Users\josel\source\repos\julio-basilio\Hospital-Doctor-Pigeon\Hosp_Proj(1611)
 C:\Users\josel\source\repos\julio-basilio\Hospital-Doctor-Pigeon\Hosp_Proj(1611)\Hosp_Proj(1611)\obj\Debug\Hosp_Pro.18F44AD6.Up2Date
 C:\Users\josel\source\repos\julio-basilio\Hospital-Doctor-Pigeon\Hosp_Proj(1611)\Hosp_Proj(1611)\obj\Debug\Hosp_Proj(1611).exe
 C:\Users\josel\source\repos\julio-basilio\Hospital-Doctor-Pigeon\Hosp_Proj(1611)\Hosp_Proj(1611)\obj\Debug\Hosp_Proj(1611).pdb
+C:\Users\josel\source\repos\julio-basilio\Hospital-Doctor-Pigeon\Hosp_Proj(1611)\Hosp_Proj(1611)\bin\Debug\Guna.UI2.dll
+C:\Users\josel\source\repos\julio-basilio\Hospital-Doctor-Pigeon\Hosp_Proj(1611)\Hosp_Proj(1611)\bin\Debug\Guna.UI2.xml

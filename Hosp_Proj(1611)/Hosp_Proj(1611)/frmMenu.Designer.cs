@@ -28,11 +28,12 @@
         /// </summary>
         private void InitializeComponent()
         {
+            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(frmMenu));
             this.menuStrip1 = new System.Windows.Forms.MenuStrip();
             this.médicoToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.médicoToolStripMenuItem1 = new System.Windows.Forms.ToolStripMenuItem();
             this.pacienteToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.agendamentoToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
-            this.médicoToolStripMenuItem1 = new System.Windows.Forms.ToolStripMenuItem();
             this.atendimentoToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.listagensToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.menuStrip1.SuspendLayout();
@@ -56,10 +57,18 @@
             this.agendamentoToolStripMenuItem,
             this.atendimentoToolStripMenuItem,
             this.listagensToolStripMenuItem});
+            this.médicoToolStripMenuItem.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(23)))), ((int)(((byte)(54)))), ((int)(((byte)(51)))));
             this.médicoToolStripMenuItem.Name = "médicoToolStripMenuItem";
             this.médicoToolStripMenuItem.Size = new System.Drawing.Size(50, 20);
             this.médicoToolStripMenuItem.Text = "Menu";
             this.médicoToolStripMenuItem.Click += new System.EventHandler(this.médicoToolStripMenuItem_Click);
+            // 
+            // médicoToolStripMenuItem1
+            // 
+            this.médicoToolStripMenuItem1.Name = "médicoToolStripMenuItem1";
+            this.médicoToolStripMenuItem1.Size = new System.Drawing.Size(180, 22);
+            this.médicoToolStripMenuItem1.Text = "Médico";
+            this.médicoToolStripMenuItem1.Click += new System.EventHandler(this.médicoToolStripMenuItem1_Click);
             // 
             // pacienteToolStripMenuItem
             // 
@@ -74,13 +83,6 @@
             this.agendamentoToolStripMenuItem.Size = new System.Drawing.Size(180, 22);
             this.agendamentoToolStripMenuItem.Text = "Agendamento";
             this.agendamentoToolStripMenuItem.Click += new System.EventHandler(this.agendamentoToolStripMenuItem_Click);
-            // 
-            // médicoToolStripMenuItem1
-            // 
-            this.médicoToolStripMenuItem1.Name = "médicoToolStripMenuItem1";
-            this.médicoToolStripMenuItem1.Size = new System.Drawing.Size(180, 22);
-            this.médicoToolStripMenuItem1.Text = "Médico";
-            this.médicoToolStripMenuItem1.Click += new System.EventHandler(this.médicoToolStripMenuItem1_Click);
             // 
             // atendimentoToolStripMenuItem
             // 
@@ -100,11 +102,15 @@
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+            this.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(253)))), ((int)(((byte)(251)))), ((int)(((byte)(239)))));
             this.ClientSize = new System.Drawing.Size(800, 450);
             this.Controls.Add(this.menuStrip1);
+            this.Icon = ((System.Drawing.Icon)(resources.GetObject("$this.Icon")));
+            this.ImeMode = System.Windows.Forms.ImeMode.Disable;
             this.MainMenuStrip = this.menuStrip1;
             this.Name = "frmMenu";
             this.Text = "Form1";
+            this.Load += new System.EventHandler(this.frmMenu_Load);
             this.menuStrip1.ResumeLayout(false);
             this.menuStrip1.PerformLayout();
             this.ResumeLayout(false);

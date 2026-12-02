@@ -1,9 +1,11 @@
 using DSS_TORRE_161126;
+using Guna.UI2.WinForms;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
 using System.Drawing;
+using System.IO;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -13,9 +15,11 @@ namespace Hosp_Proj_1611_
 {
     public partial class frmAgendamento : Form
     {
-        int Codigo;
+        // Se casoo houver algum metodo com 0 de referência é pq houvev um erro que acabou duplicando alguns metodos e tive que fazer alguns do zero.
 
-        ClsConexao conexao = new ClsConexao();
+        int Codigo; // Variavel para armazenar o código da consulta selecionada
+        // Instancian do as classes
+        ClsConexao conexao = new ClsConexao(); 
         StringBuilder CmdSql = new StringBuilder();
         public frmAgendamento()
         {
@@ -23,102 +27,169 @@ namespace Hosp_Proj_1611_
         }
 
 
-        private void LimparCampos()
+        private void LimparCampos() // Metodo só para limpar os campos :|
         {
-            lblResultNomePac.Text= "...";
-            lblResultCPFpaciente.Text ="...";
+            lblResultNomePac.Text = "...";
+            lblResultCPFpaciente.Text = "...";
             lblResultNascPaciente.Text = "...";
-            txtDescAgend.Clear();
 
-
+            picFotoPaciente.Image = null;
 
         }
 
-        private void CarregarConsultas()
+        private void CarregarConsultas() // Metodo para carregar as consultas pendentes no DataGridView
         {
             conexao.StrSql = @"SELECT 
-            c.cod_Agend AS 'Código',
-            p.nome_Pct AS 'Paciente',
-            m.nome_Med AS 'Médico',
-            c.data_Agend AS 'Data',
-            c.hora_Agend AS 'Hora',
-            p.cpf_Pct AS 'CPF',
-            p.date_Pct AS 'Nascimento' 
-        FROM Consulta c
-        INNER JOIN Paciente p ON c.cpf_Pct = p.cpf_Pct
-        INNER JOIN Medico m ON c.crm_Med = m.crm_Med
-        WHERE c.status_Agend = 'Pendente';";
+                c.cod_Consulta AS 'Código',
+                p.nome_Pct AS 'Paciente',
+                m.nome_Med AS 'Médico',
+                c.data_Agend AS 'Data',
+                c.hora_Agend AS 'Hora',
+                p.cpf_Pct AS 'CPF',
+                p.date_Pct AS 'Nascimento',
+                p.foto_Pct AS 'Foto'
+            FROM Consulta c
+            INNER JOIN Paciente p ON c.cpf_Pct = p.cpf_Pct
+            INNER JOIN Medico m ON c.crm_Med = m.crm_Med
+            WHERE c.status_Agend = 'Pendente';";
 
             DataSet DS = conexao.RetornarDataSet();
 
             dgvAtendimento.DataSource = DS.Tables[0];
             dgvAtendimento.Columns["CPF"].Visible = false;
             dgvAtendimento.Columns["Nascimento"].Visible = false;
+            dgvAtendimento.Columns["Foto"].Visible = false;
 
         }
 
         private void dgvAtendimento_CellContentClick(object sender, DataGridViewCellEventArgs e)
+        {
+
+        }
+
+        private void frmAgendamento_Load(object sender, EventArgs e)
+        {
+            CarregarConsultas();
+
+        }
+
+       
+
+        private void frmAgendamento_Load_1(object sender, EventArgs e)
+        {
+            CarregarConsultas();
+        }
+
+        private void lblFormAgend_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void label4_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void lblResultCPFpaciente_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void lblResultNascPaciente_Click(object sender, EventArgs e)
+        {
+
+        }
+
+
+
+        private void txtDescAgend_TextChanged(object sender, EventArgs e)
+        {
+
+        }
+
+
+        private void dataGridView1_CellContentClick(object sender, DataGridViewCellEventArgs e)
         {
             if (e.RowIndex >= 0)
             {
                 DataGridViewRow linha = dgvAtendimento.Rows[e.RowIndex];
 
 
-                
+
                 string CPF = linha.Cells["CPF"].Value.ToString();
                 string Paciente = linha.Cells["Paciente"].Value.ToString();
                 string nascimento = Convert.ToDateTime(linha.Cells["Nascimento"].Value).ToString("dd/MM/yyyy");
+
                 Codigo = Convert.ToInt32(linha.Cells["Código"].Value);
 
 
                 lblResultNomePac.Text = Paciente;
                 lblResultCPFpaciente.Text = CPF;
                 lblResultNascPaciente.Text = nascimento;
+
+
+                // Exibir a foto do paciente
+                if (linha.Cells["Foto"].Value != DBNull.Value)
+                {
+                    byte[] fotoBytes = (byte[])linha.Cells["Foto"].Value;
+                    // Exibir a foto no PictureBox
+                    using (MemoryStream ms = new MemoryStream(fotoBytes))
+                    {
+                        picFotoPaciente.Image = Image.FromStream(ms);
+                    }
+                }
+                else
+                {
+                    picFotoPaciente.Image = null;
+                }
             }
         }
 
-        private void frmAgendamento_Load(object sender, EventArgs e)
+        private void btnAtend_Click(object sender, EventArgs e)
         {
-            CarregarConsultas();
-            
-        }
-
-        private void btnAtendido_Click(object sender, EventArgs e)
-        {
-
-
             if (Codigo == 0)
             {
                 MessageBox.Show("Selecione uma consulta na tabela primeiro!", "Aviso", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
 
-            try
+            if (string.IsNullOrWhiteSpace(txtDescAgend.Text))
             {
-                
-                conexao.StrSql = "UPDATE Consulta SET desc_Atend = @desc_Atend, status_Agend = 'Concluída' WHERE cod_Agend = @codigo";
+                MessageBox.Show("Digite a descrição do atendimento!");
+                return;
+            }
+            else
+            {
 
-                conexao.Cmd.Parameters.Clear();
-                conexao.Cmd.Parameters.AddWithValue("@desc_Atend", txtDescAgend.Text);
-                conexao.Cmd.Parameters.AddWithValue("@codigo", Codigo);
-
-                int resultado = conexao.ExecutarCmd();
-
-                if (resultado > 0)
+                try
                 {
-                    MessageBox.Show("Consulta feita com sucesso!", "Sucesso", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                    LimparCampos();
-                    CarregarConsultas();
+
+                    conexao.StrSql = @"UPDATE Consulta 
+                    SET desc_Atend = @desc_Atend, 
+                        status_Agend = 'Concluída' 
+                    WHERE cod_Consulta = @codigo";
+
+
+                    conexao.Cmd.Parameters.Clear();
+                    conexao.Cmd.Parameters.AddWithValue("@desc_Atend", txtDescAgend.Text);
+                    conexao.Cmd.Parameters.AddWithValue("@codigo", Codigo);
+
+                    int resultado = conexao.ExecutarCmd();
+
+                    if (resultado > 0)
+                    {
+                        MessageBox.Show("Consulta feita com sucesso!", "Sucesso", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                        LimparCampos();
+                        CarregarConsultas();
+                    }
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show("Erro ao salvar: " + ex.Message);
                 }
             }
-            catch (Exception ex)
-            {
-                MessageBox.Show("Erro ao salvar: " + ex.Message);
-            }
         }
-
-
-
     }
-    }
+}
+    
 

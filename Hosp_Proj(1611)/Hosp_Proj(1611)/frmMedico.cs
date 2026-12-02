@@ -23,10 +23,11 @@ namespace Hosp_Proj_1611_
 
         
 
+
         public frmMedico()
         {
             InitializeComponent();
-
+            // Adicionando as especialidades médicas ao ComboBox cbbEspecialidade
             cbbEspecialidade.Items.AddRange(new object[] {
         "Pediatria",
         "Cardiologia",
@@ -56,7 +57,7 @@ namespace Hosp_Proj_1611_
 
         }
 
-        private void LimparCampos()
+        private void LimparCampos() // metodo para limpar os campos
         {
             txtCRM.Clear();
             txtNomeMed.Clear(); 
@@ -69,6 +70,7 @@ namespace Hosp_Proj_1611_
         // Botão para incluir um novo médico no banco de dados
         private void btnIncluirMed_Click(object sender, EventArgs e)
         {
+            string cpf = txtCelularMed.Text.Replace(".", "").Replace("-", "");
             try
             {
                 CmdSql.Clear(); // Limpa o conteúdo do StringBuilder antes de construir a nova consulta SQL
@@ -113,6 +115,7 @@ namespace Hosp_Proj_1611_
         // Botão para excluir um médico do banco de dados
         private void btnExcluirMed_Click(object sender, EventArgs e)
         {
+
             try
             { // Exibe uma caixa de diálogo de confirmação antes de excluir o médico
                 DialogResult confirmacao = MessageBox.Show(
@@ -174,6 +177,7 @@ namespace Hosp_Proj_1611_
 
                 if (dr.Read())
                 {
+                    // Pegando os valores do DataReader e colocando nos campos
                     txtNomeMed.Text = dr["nome_Med"].ToString();
                     txtCelularMed.Text = dr["fone_Med"].ToString();
                     txtEmailMed.Text = dr["email_Med"].ToString();
@@ -202,6 +206,7 @@ namespace Hosp_Proj_1611_
         // Botão para alterar os dados de um médico no banco de dados
         private void btnAlterarMed_Click(object sender, EventArgs e)
         {
+            string cpf = txtCelularMed.Text.Replace(".", "").Replace("-", "");
             try
             {
                
@@ -226,6 +231,26 @@ namespace Hosp_Proj_1611_
         }
 
         private void frmMedico_Load(object sender, EventArgs e)
+        {
+
+        }
+
+        private void frmMedico_Load_1(object sender, EventArgs e)
+        {
+
+        }
+
+        private void lblCRM_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void lblNomeMed_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void lblEmailMed_Click(object sender, EventArgs e)
         {
 
         }

@@ -251,6 +251,16 @@ namespace Hosp_Proj_1611_
 
         private void btnSelecionarFoto_Click(object sender, EventArgs e)
         {
+            
+        }
+
+        private void picFotoPaciente_Click(object sender, EventArgs e)
+        {
+            picFotoPaciente.ErrorImage = null;
+        }
+
+        private void btnSelecionarFoto_Click_1(object sender, EventArgs e)
+        {
             OpenFileDialog OFD = new OpenFileDialog();
 
             OFD.Filter = "Imagens|*.jpg;*.jpeg;*.png;*.bmp";
@@ -264,7 +274,6 @@ namespace Hosp_Proj_1611_
                 picFotoPaciente.Image = Image.FromStream(MS);
             }
         }
-
     }
 }
 

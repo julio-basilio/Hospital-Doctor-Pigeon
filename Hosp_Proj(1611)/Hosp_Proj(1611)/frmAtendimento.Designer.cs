@@ -34,14 +34,10 @@
             this.lblCPFmed = new System.Windows.Forms.Label();
             this.lblEspecialidadeMed = new System.Windows.Forms.Label();
             this.lblNomePaciente = new System.Windows.Forms.Label();
-            this.lblCodAgend = new System.Windows.Forms.Label();
-            this.txtCodAgend = new System.Windows.Forms.TextBox();
             this.dtpAgend = new System.Windows.Forms.DateTimePicker();
             this.lblDataAgend = new System.Windows.Forms.Label();
             this.dtpHoraAtend = new System.Windows.Forms.DateTimePicker();
             this.lblHoraAtend = new System.Windows.Forms.Label();
-            this.label1 = new System.Windows.Forms.Label();
-            this.txtStatusAtend = new System.Windows.Forms.TextBox();
             this.btnPesqGeralAtend = new System.Windows.Forms.Button();
             this.btnPesqIndivAtend = new System.Windows.Forms.Button();
             this.btnExcluirAtend = new System.Windows.Forms.Button();
@@ -99,22 +95,6 @@
             this.lblNomePaciente.TabIndex = 26;
             this.lblNomePaciente.Text = "Nome:";
             // 
-            // lblCodAgend
-            // 
-            this.lblCodAgend.AutoSize = true;
-            this.lblCodAgend.Location = new System.Drawing.Point(40, 95);
-            this.lblCodAgend.Name = "lblCodAgend";
-            this.lblCodAgend.Size = new System.Drawing.Size(127, 13);
-            this.lblCodAgend.TabIndex = 28;
-            this.lblCodAgend.Text = "Codigo de Agendamento:";
-            // 
-            // txtCodAgend
-            // 
-            this.txtCodAgend.Location = new System.Drawing.Point(173, 92);
-            this.txtCodAgend.Name = "txtCodAgend";
-            this.txtCodAgend.Size = new System.Drawing.Size(159, 20);
-            this.txtCodAgend.TabIndex = 29;
-            // 
             // dtpAgend
             // 
             this.dtpAgend.Location = new System.Drawing.Point(146, 293);
@@ -135,7 +115,7 @@
             // 
             this.dtpHoraAtend.Format = System.Windows.Forms.DateTimePickerFormat.Time;
             this.dtpHoraAtend.Location = new System.Drawing.Point(428, 293);
-            this.dtpHoraAtend.Name = "dtpHoraAgend";
+            this.dtpHoraAtend.Name = "dtpHoraAtend";
             this.dtpHoraAtend.Size = new System.Drawing.Size(86, 20);
             this.dtpHoraAtend.TabIndex = 33;
             // 
@@ -143,26 +123,10 @@
             // 
             this.lblHoraAtend.AutoSize = true;
             this.lblHoraAtend.Location = new System.Drawing.Point(378, 293);
-            this.lblHoraAtend.Name = "lblHoraAgend";
+            this.lblHoraAtend.Name = "lblHoraAtend";
             this.lblHoraAtend.Size = new System.Drawing.Size(44, 13);
             this.lblHoraAtend.TabIndex = 32;
             this.lblHoraAtend.Text = "Horário:";
-            // 
-            // label1
-            // 
-            this.label1.AutoSize = true;
-            this.label1.Location = new System.Drawing.Point(34, 330);
-            this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(40, 13);
-            this.label1.TabIndex = 34;
-            this.label1.Text = "Status:";
-            // 
-            // txtStatusAtend
-            // 
-            this.txtStatusAtend.Location = new System.Drawing.Point(80, 330);
-            this.txtStatusAtend.Name = "txtStatusAtend";
-            this.txtStatusAtend.Size = new System.Drawing.Size(111, 20);
-            this.txtStatusAtend.TabIndex = 35;
             // 
             // btnPesqGeralAtend
             // 
@@ -199,6 +163,7 @@
             this.btnIncluirAtned.TabIndex = 36;
             this.btnIncluirAtned.Text = "Incluir";
             this.btnIncluirAtned.UseVisualStyleBackColor = true;
+            this.btnIncluirAtned.Click += new System.EventHandler(this.btnIncluirAtned_Click_1);
             // 
             // lblFormAgend
             // 
@@ -220,14 +185,10 @@
             this.Controls.Add(this.btnPesqIndivAtend);
             this.Controls.Add(this.btnExcluirAtend);
             this.Controls.Add(this.btnIncluirAtned);
-            this.Controls.Add(this.txtStatusAtend);
-            this.Controls.Add(this.label1);
             this.Controls.Add(this.dtpHoraAtend);
             this.Controls.Add(this.lblHoraAtend);
             this.Controls.Add(this.dtpAgend);
             this.Controls.Add(this.lblDataAgend);
-            this.Controls.Add(this.txtCodAgend);
-            this.Controls.Add(this.lblCodAgend);
             this.Controls.Add(this.lblEspecialidadeMed);
             this.Controls.Add(this.lblNomePaciente);
             this.Controls.Add(this.txtCPFPaciente);
@@ -236,6 +197,7 @@
             this.Controls.Add(this.lblCRM);
             this.Name = "frmAtendimento";
             this.Text = "frmAtendimento";
+            this.Load += new System.EventHandler(this.frmAtendimento_Load);
             this.ResumeLayout(false);
             this.PerformLayout();
 
@@ -249,14 +211,10 @@
         private System.Windows.Forms.Label lblCPFmed;
         private System.Windows.Forms.Label lblEspecialidadeMed;
         private System.Windows.Forms.Label lblNomePaciente;
-        private System.Windows.Forms.Label lblCodAgend;
-        private System.Windows.Forms.TextBox txtCodAgend;
         private System.Windows.Forms.DateTimePicker dtpAgend;
         private System.Windows.Forms.Label lblDataAgend;
         private System.Windows.Forms.DateTimePicker dtpHoraAtend;
         private System.Windows.Forms.Label lblHoraAtend;
-        private System.Windows.Forms.Label label1;
-        private System.Windows.Forms.TextBox txtStatusAtend;
         private System.Windows.Forms.Button btnPesqGeralAtend;
         private System.Windows.Forms.Button btnPesqIndivAtend;
         private System.Windows.Forms.Button btnExcluirAtend;
