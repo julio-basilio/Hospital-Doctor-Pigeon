@@ -47,7 +47,15 @@ namespace Hosp_Proj_1611_
                 Conexao.Cmd.Parameters.AddWithValue("@cpf", txtCPFPaciente.Text.Trim());
                 Conexao.Cmd.Parameters.AddWithValue("@data", dtpAgend.Value.Date);
                 Conexao.Cmd.Parameters.AddWithValue("@hora", dtpHoraAgend.Value.TimeOfDay);
-                Conexao.Cmd.Parameters.AddWithValue("@status", txtStatusAgend.Text.Trim());
+                if(txtStatusAgend.Text.Trim() == "")
+                {
+                    Conexao.Cmd.Parameters.AddWithValue("@status","Pendente");
+                }
+                else
+                {
+                    Conexao.Cmd.Parameters.AddWithValue("@status", txtStatusAgend.Text.Trim());
+                }
+                
 
                 int resultado = Conexao.ExecutarCmd();
 
@@ -96,6 +104,7 @@ namespace Hosp_Proj_1611_
                     dtpAgend.Value = DateTime.Today;
                     dtpHoraAgend.Value = DateTime.Now;
                     txtStatusAgend.Clear();
+                    txtCodAgend.Clear();
                 }
             }
             catch(Exception ex)
@@ -185,7 +194,6 @@ namespace Hosp_Proj_1611_
                 if (SDR.Read())
                 {
                     lblEspecialidadeMed.Text = "Especialidade: " + SDR["espec_Med"].ToString();
-                    lblNomeMed.Text = "Nome: " + SDR["nome_Med"].ToString();
                 }
 
 
@@ -204,5 +212,41 @@ namespace Hosp_Proj_1611_
             }
         }
 
+        private void txtCPFPaciente_TextChanged(object sender, EventArgs e)
+        {
+            if (txtCPFPaciente.Text == "")
+            {
+                lblEspecialidadeMed.Text = "Especialidade: ";
+                lblNomeMed.Text = "Nome: ";
+                return;
+            }
+
+            try
+            {
+                Conexao.Cmd.Parameters.Clear();
+
+                Conexao.StrSql = "SELECT nome_Pct FROM Paciente WHERE cpf_Pct = @CPF";
+
+                Conexao.Cmd.Parameters.AddWithValue("@CPF", txtCPFPaciente.Text.Trim());
+
+                SDR = Conexao.RetornarDataReader();
+
+                if (SDR.Read())
+                {
+                    lblNomeMed.Text = "Nome: " + SDR["nome_Pct"].ToString();
+                }
+
+
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Erro ao buscar Paciente!" + ex.Message);
+            }
+        }
+
+        private void lblFormAgend_Click(object sender, EventArgs e)
+        {
+
+        }
     }
 }

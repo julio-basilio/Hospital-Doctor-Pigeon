@@ -54,8 +54,8 @@
             this.médicoToolStripMenuItem.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
             this.médicoToolStripMenuItem1,
             this.pacienteToolStripMenuItem,
-            this.agendamentoToolStripMenuItem,
             this.atendimentoToolStripMenuItem,
+            this.agendamentoToolStripMenuItem,
             this.listagensToolStripMenuItem});
             this.médicoToolStripMenuItem.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(23)))), ((int)(((byte)(54)))), ((int)(((byte)(51)))));
             this.médicoToolStripMenuItem.Name = "médicoToolStripMenuItem";
@@ -81,14 +81,14 @@
             // 
             this.agendamentoToolStripMenuItem.Name = "agendamentoToolStripMenuItem";
             this.agendamentoToolStripMenuItem.Size = new System.Drawing.Size(180, 22);
-            this.agendamentoToolStripMenuItem.Text = "Agendamento";
+            this.agendamentoToolStripMenuItem.Text = "Atendimento";
             this.agendamentoToolStripMenuItem.Click += new System.EventHandler(this.agendamentoToolStripMenuItem_Click);
             // 
             // atendimentoToolStripMenuItem
             // 
             this.atendimentoToolStripMenuItem.Name = "atendimentoToolStripMenuItem";
             this.atendimentoToolStripMenuItem.Size = new System.Drawing.Size(180, 22);
-            this.atendimentoToolStripMenuItem.Text = "Atendimento";
+            this.atendimentoToolStripMenuItem.Text = "Agendamento";
             this.atendimentoToolStripMenuItem.Click += new System.EventHandler(this.atendimentoToolStripMenuItem_Click);
             // 
             // listagensToolStripMenuItem
