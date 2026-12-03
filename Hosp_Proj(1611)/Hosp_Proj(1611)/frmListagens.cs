@@ -19,7 +19,18 @@ namespace Hosp_Proj_1611_
 
         private void frmListagens_Load(object sender, EventArgs e)
         {
-            
+            cbListagem.Items.AddRange(new object[] {
+        "Medico",
+        "Paciente",
+        "Agenda",
+        "Atendimento"
+    });
+            cbListagem.SelectedIndex = 0;
+        }
+
+        private void comboBox1_SelectedIndexChanged(object sender, EventArgs e)
+        {
+
         }
     }
 }
