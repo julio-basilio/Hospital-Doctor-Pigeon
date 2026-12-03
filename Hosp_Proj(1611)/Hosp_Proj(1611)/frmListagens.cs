@@ -1,4 +1,5 @@
-﻿using System;
+﻿using DSS_TORRE_161126;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -12,10 +13,15 @@ namespace Hosp_Proj_1611_
 {
     public partial class frmListagens : Form
     {
+        string Op = "";
+        ClsConexao conexao = new ClsConexao();
+        StringBuilder CmdSql = new StringBuilder();
+
         public frmListagens()
         {
             InitializeComponent();
-        }
+            
+        }   
 
         private void frmListagens_Load(object sender, EventArgs e)
         {
@@ -25,12 +31,25 @@ namespace Hosp_Proj_1611_
         "Agenda",
         "Atendimento"
     });
-            cbListagem.SelectedIndex = 0;
+            cbListagem.SelectedIndex = -1;
         }
 
         private void comboBox1_SelectedIndexChanged(object sender, EventArgs e)
         {
+            Op = cbListagem.SelectedItem.ToString();
 
+            switch (Op)
+            {
+                case "Medico":
+                    { 
+                    conexao.StrSql = conexao.StrSql = @"SELECT m.nome_Med AS 'Nome', m.crm_Med AS 'CRM', m.fone_Med AS 'Cel' FROM Medico m";
+
+                    DataSet DS = conexao.RetornarDataSet();
+                    dtTable.DataSource = DS.Tables[0];
+
+                    break;
+                    }
+            }
         }
     }
 }
