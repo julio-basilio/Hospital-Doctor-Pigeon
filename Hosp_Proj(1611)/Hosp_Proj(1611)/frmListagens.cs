@@ -28,28 +28,70 @@ namespace Hosp_Proj_1611_
             cbListagem.Items.AddRange(new object[] {
         "Medico",
         "Paciente",
-        "Agenda",
-        "Atendimento"
+        "Agenda"
     });
             cbListagem.SelectedIndex = -1;
         }
 
         private void comboBox1_SelectedIndexChanged(object sender, EventArgs e)
         {
+            if (cbListagem.SelectedItem == null)
+                return;
+
             Op = cbListagem.SelectedItem.ToString();
+
+            // Limpa a consulta anterior
+            conexao.StrSql = "";
 
             switch (Op)
             {
                 case "Medico":
-                    { 
-                    conexao.StrSql = conexao.StrSql = @"SELECT m.nome_Med AS 'Nome', m.crm_Med AS 'CRM', m.fone_Med AS 'Cel' FROM Medico m";
-
-                    DataSet DS = conexao.RetornarDataSet();
-                    dtTable.DataSource = DS.Tables[0];
-
+                    conexao.StrSql = @"
+                SELECT
+                    m.nome_Med AS 'Nome',
+                    m.crm_Med AS 'CRM',
+                    m.fone_Med AS 'Celular',
+                    m.espec_Med AS 'Especialidade'
+                FROM Medico m";
                     break;
+
+                case "Paciente":
+                    conexao.StrSql = @"
+                SELECT
+                    p.cpf_Pct AS 'CPF',
+                    p.nome_Pct AS 'Nome',
+                    p.date_Pct AS 'Nascimento',
+                    p.genero_Pct AS 'Gênero'
+                FROM Paciente p";
+                    break;
+
+                case "Agenda":
+                    conexao.StrSql = @"
+                SELECT
+                    c.cod_Consulta AS 'Código',
+                    m.nome_Med AS 'Médico',
+                    TIMESTAMP(c.data_Agend, c.hora_Agend) AS 'Horário'
+                FROM Consulta c
+                INNER JOIN Paciente p
+                    ON c.cpf_Pct = p.cpf_Pct
+                INNER JOIN Medico m
+                    ON c.crm_Med = m.crm_Med";
+                    break;
+
+
+
+                    if (!string.IsNullOrEmpty(conexao.StrSql))
+                    {
+                        DataSet DS = conexao.RetornarDataSet();
+
+                        dtTable.DataSource = DS.Tables[0];
                     }
             }
+        }
+
+        private void dtTable_CellContentClick(object sender, DataGridViewCellEventArgs e)
+        {
+
         }
     }
 }

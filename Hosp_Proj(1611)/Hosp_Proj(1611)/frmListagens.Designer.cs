@@ -49,6 +49,7 @@
             this.dtTable.Name = "dtTable";
             this.dtTable.Size = new System.Drawing.Size(420, 127);
             this.dtTable.TabIndex = 1;
+            this.dtTable.CellContentClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dtTable_CellContentClick);
             // 
             // frmListagens
             // 
