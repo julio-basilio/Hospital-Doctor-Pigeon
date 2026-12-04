@@ -150,6 +150,7 @@
             this.dtpNascMed.Name = "dtpNascMed";
             this.dtpNascMed.Size = new System.Drawing.Size(200, 25);
             this.dtpNascMed.TabIndex = 10;
+            this.dtpNascMed.ValueChanged += new System.EventHandler(this.dtpNascMed_ValueChanged);
             // 
             // cbbEspecialidade
             // 

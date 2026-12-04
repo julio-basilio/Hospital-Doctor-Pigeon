@@ -254,6 +254,11 @@ namespace Hosp_Proj_1611_
         {
 
         }
+
+        private void dtpNascMed_ValueChanged(object sender, EventArgs e)
+        {
+
+        }
     }
     }
     

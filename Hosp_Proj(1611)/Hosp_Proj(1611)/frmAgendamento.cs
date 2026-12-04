@@ -16,6 +16,7 @@ namespace Hosp_Proj_1611_
     public partial class frmAgendamento : Form
     {
         // Se casoo houver algum metodo com 0 de referência é pq houvev um erro que acabou duplicando alguns metodos e tive que fazer alguns do zero.
+        // Se caso o design dele não carregar, tem que excluir a linha que aparece no erro, é bem provável que o erro seja por causa do Guna2 Panel, não sei o motivo, mas é só excluir a linha que o design volta a funcionar. :) 
 
         int Codigo; // Variavel para armazenar o código da consulta selecionada
         // Instancian do as classes
