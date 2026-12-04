@@ -105,9 +105,9 @@
             this.lblNomes.Font = new System.Drawing.Font("Segoe UI Semibold", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblNomes.Location = new System.Drawing.Point(12, 44);
             this.lblNomes.Name = "lblNomes";
-            this.lblNomes.Size = new System.Drawing.Size(480, 17);
+            this.lblNomes.Size = new System.Drawing.Size(441, 17);
             this.lblNomes.TabIndex = 1;
-            this.lblNomes.Text = "Davi Araújo; Julio Basilio; Lucas Almeida; Pedro Henrique, Rafael Mussuhauser.";
+            this.lblNomes.Text = "Davi Araújo; Julio Basilio; Lucas Almeida; Pedro Henrique, Rafael Batista.";
             // 
             // frmMenu
             // 
