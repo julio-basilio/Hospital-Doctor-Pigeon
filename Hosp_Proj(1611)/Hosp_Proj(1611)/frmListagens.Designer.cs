@@ -61,14 +61,14 @@
             dataGridViewCellStyle1.SelectionBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(23)))), ((int)(((byte)(54)))), ((int)(((byte)(51)))));
             this.dtTable.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle1;
             this.dtTable.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            this.dtTable.Location = new System.Drawing.Point(43, 117);
+            this.dtTable.Location = new System.Drawing.Point(43, 112);
             this.dtTable.Name = "dtTable";
             dataGridViewCellStyle2.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             dataGridViewCellStyle2.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(23)))), ((int)(((byte)(54)))), ((int)(((byte)(51)))));
             dataGridViewCellStyle2.SelectionBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(23)))), ((int)(((byte)(54)))), ((int)(((byte)(51)))));
             dataGridViewCellStyle2.SelectionForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(253)))), ((int)(((byte)(251)))), ((int)(((byte)(239)))));
             this.dtTable.RowsDefaultCellStyle = dataGridViewCellStyle2;
-            this.dtTable.Size = new System.Drawing.Size(420, 127);
+            this.dtTable.Size = new System.Drawing.Size(464, 127);
             this.dtTable.TabIndex = 1;
             this.dtTable.CellContentClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dtTable_CellContentClick);
             // 
@@ -109,7 +109,7 @@
             this.pnDate.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(23)))), ((int)(((byte)(54)))), ((int)(((byte)(51)))));
             this.pnDate.Controls.Add(this.lblSelect);
             this.pnDate.Controls.Add(this.dtpDiaAtend);
-            this.pnDate.Location = new System.Drawing.Point(490, 70);
+            this.pnDate.Location = new System.Drawing.Point(516, 70);
             this.pnDate.Name = "pnDate";
             this.pnDate.Size = new System.Drawing.Size(272, 202);
             this.pnDate.TabIndex = 5;

@@ -274,6 +274,36 @@ namespace Hosp_Proj_1611_
                 picFotoPaciente.Image = Image.FromStream(MS);
             }
         }
+
+        private void txtNomePaciente_TextChanged(object sender, EventArgs e)
+        {
+
+        }
+
+        private void txtCPFpaciente_MaskInputRejected(object sender, MaskInputRejectedEventArgs e)
+        {
+
+        }
+
+        private void dtpNascPaciente_ValueChanged(object sender, EventArgs e)
+        {
+
+        }
+
+        private void lblNascMed_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void lblCPFPaciente_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void lblNomePaciente_Click(object sender, EventArgs e)
+        {
+
+        }
     }
 }
 

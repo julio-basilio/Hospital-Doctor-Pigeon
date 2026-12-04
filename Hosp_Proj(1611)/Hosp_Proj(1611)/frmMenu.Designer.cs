@@ -33,9 +33,10 @@
             this.médicoToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.médicoToolStripMenuItem1 = new System.Windows.Forms.ToolStripMenuItem();
             this.pacienteToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
-            this.agendamentoToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.atendimentoToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.agendamentoToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.listagensToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.lblNomes = new System.Windows.Forms.Label();
             this.menuStrip1.SuspendLayout();
             this.SuspendLayout();
             // 
@@ -66,37 +67,47 @@
             // médicoToolStripMenuItem1
             // 
             this.médicoToolStripMenuItem1.Name = "médicoToolStripMenuItem1";
-            this.médicoToolStripMenuItem1.Size = new System.Drawing.Size(180, 22);
+            this.médicoToolStripMenuItem1.Size = new System.Drawing.Size(150, 22);
             this.médicoToolStripMenuItem1.Text = "Médico";
             this.médicoToolStripMenuItem1.Click += new System.EventHandler(this.médicoToolStripMenuItem1_Click);
             // 
             // pacienteToolStripMenuItem
             // 
             this.pacienteToolStripMenuItem.Name = "pacienteToolStripMenuItem";
-            this.pacienteToolStripMenuItem.Size = new System.Drawing.Size(180, 22);
+            this.pacienteToolStripMenuItem.Size = new System.Drawing.Size(150, 22);
             this.pacienteToolStripMenuItem.Text = "Paciente";
             this.pacienteToolStripMenuItem.Click += new System.EventHandler(this.pacienteToolStripMenuItem_Click);
-            // 
-            // agendamentoToolStripMenuItem
-            // 
-            this.agendamentoToolStripMenuItem.Name = "agendamentoToolStripMenuItem";
-            this.agendamentoToolStripMenuItem.Size = new System.Drawing.Size(180, 22);
-            this.agendamentoToolStripMenuItem.Text = "Atendimento";
-            this.agendamentoToolStripMenuItem.Click += new System.EventHandler(this.agendamentoToolStripMenuItem_Click);
             // 
             // atendimentoToolStripMenuItem
             // 
             this.atendimentoToolStripMenuItem.Name = "atendimentoToolStripMenuItem";
-            this.atendimentoToolStripMenuItem.Size = new System.Drawing.Size(180, 22);
+            this.atendimentoToolStripMenuItem.Size = new System.Drawing.Size(150, 22);
             this.atendimentoToolStripMenuItem.Text = "Agendamento";
             this.atendimentoToolStripMenuItem.Click += new System.EventHandler(this.atendimentoToolStripMenuItem_Click);
+            // 
+            // agendamentoToolStripMenuItem
+            // 
+            this.agendamentoToolStripMenuItem.Name = "agendamentoToolStripMenuItem";
+            this.agendamentoToolStripMenuItem.Size = new System.Drawing.Size(150, 22);
+            this.agendamentoToolStripMenuItem.Text = "Atendimento";
+            this.agendamentoToolStripMenuItem.Click += new System.EventHandler(this.agendamentoToolStripMenuItem_Click);
             // 
             // listagensToolStripMenuItem
             // 
             this.listagensToolStripMenuItem.Name = "listagensToolStripMenuItem";
-            this.listagensToolStripMenuItem.Size = new System.Drawing.Size(180, 22);
+            this.listagensToolStripMenuItem.Size = new System.Drawing.Size(150, 22);
             this.listagensToolStripMenuItem.Text = "Listagens";
             this.listagensToolStripMenuItem.Click += new System.EventHandler(this.listagensToolStripMenuItem_Click);
+            // 
+            // lblNomes
+            // 
+            this.lblNomes.AutoSize = true;
+            this.lblNomes.Font = new System.Drawing.Font("Segoe UI Semibold", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblNomes.Location = new System.Drawing.Point(12, 44);
+            this.lblNomes.Name = "lblNomes";
+            this.lblNomes.Size = new System.Drawing.Size(480, 17);
+            this.lblNomes.TabIndex = 1;
+            this.lblNomes.Text = "Davi Araújo; Julio Basilio; Lucas Almeida; Pedro Henrique, Rafael Mussuhauser.";
             // 
             // frmMenu
             // 
@@ -104,6 +115,7 @@
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(253)))), ((int)(((byte)(251)))), ((int)(((byte)(239)))));
             this.ClientSize = new System.Drawing.Size(800, 450);
+            this.Controls.Add(this.lblNomes);
             this.Controls.Add(this.menuStrip1);
             this.Icon = ((System.Drawing.Icon)(resources.GetObject("$this.Icon")));
             this.ImeMode = System.Windows.Forms.ImeMode.Disable;
@@ -127,6 +139,7 @@
         private System.Windows.Forms.ToolStripMenuItem agendamentoToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem atendimentoToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem listagensToolStripMenuItem;
+        private System.Windows.Forms.Label lblNomes;
     }
 }
 
